@@ -2,7 +2,7 @@
 
 The AI assistant that works inside Adobe After Effects. By [Shiwa](https://shiwa-portfolio.vercel.app).
 
-This page holds the finished downloads, and the website in the `site` folder. Get the newest version under **[Releases](../../releases/latest)**.
+Website: [motion-mind-ae.vercel.app](https://motion-mind-ae.vercel.app). This page holds the finished downloads. Get the newest version under **[Releases](../../releases/latest)**.
 
 ## Windows
 
