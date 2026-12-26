@@ -96,12 +96,12 @@
   const put = (html, cls) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
   const chip = (f) => (f ? `<span class="att"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.500h5L12.500 5v9.500H4z" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round"/></svg>${f}</span>` : '');
   const btnMode = (m) => { send.className = m; };
-  async function type(q, f, id) { btnMode(''); mood('listen', 'I\'m listening', 6, 9); box.innerHTML = chip(f); const s = document.createElement('span'); box.appendChild(s); box.classList.add('on'); btnMode('has'); for (let k = 1; k <= q.length; k += 1) { s.textContent = q.slice(0, k); bot.style.setProperty('--lx', (-4 + (k / q.length) * 12) + 'px'); await wait(30, id); } await wait(350, id); btnMode('has hit'); await wait(220, id); btnMode('stop'); box.classList.remove('on'); box.textContent = 'Ask anything…'; put(chip(f) + esc(q), 'me'); }
+  async function type(q, f, id) { btnMode(''); mood('listen', 'I\'m listening', 6, 9); box.innerHTML = chip(f); const s = document.createElement('span'); box.appendChild(s); box.classList.add('on'); btnMode('has'); for (let k = 1; k <= q.length; k += 1) { s.textContent = q.slice(0, k); bot.style.setProperty('--lx', (-4 + (k / q.length) * 12) + 'px'); await wait(30, id); } await wait(350, id); btnMode('has hit'); await wait(220, id); btnMode('stop'); box.classList.remove('on'); box.textContent = 'Describe what to make or change'; put(chip(f) + esc(q), 'me'); }
   async function steps(list, act, id) {
     const g = put('', 'steps'); btnMode('stop');
     for (const [label, a] of list) { const r = document.createElement('div'); r.className = 'step now'; r.innerHTML = `<i></i><span>${esc(label)}</span>`; g.appendChild(r); log.scrollTop = log.scrollHeight; const look = /^Rendered|^Checked/.test(label); mood(look ? 'watch' : 'think', look ? 'Checking my own frames' : 'Working on it', look ? -9 : 0, look ? 8 : -3); await act(a, look, label); r.className = 'step'; } }
   async function talk(k, auto) {
-    const id = ++run; demo = k; btnMode(''); $$('button', tabs).forEach((b, i) => b.setAttribute('aria-pressed', i === k)); log.innerHTML = ''; box.textContent = 'Ask anything…'; playing = false; reset(k);
+    const id = ++run; demo = k; btnMode(''); $$('button', tabs).forEach((b, i) => b.setAttribute('aria-pressed', i === k)); log.innerHTML = ''; box.textContent = 'Describe what to make or change'; playing = false; reset(k);
     if (still) { Object.assign(st, { built: 1 }); shown = 99; nameEl.textContent = D.comp; t = D.len * 0.95; draw(); put(chip(D.file) + esc(D.ask), 'me'); const g = put('', 'steps'); g.innerHTML = D.one.map(([l]) => `<div class="step"><i></i><span>${esc(l)}</span></div>`).join(''); put(D.done, 'ai'); mood('happy', 'Done'); return; }
     try {
       await wait(500, id); await type(D.ask, D.file, id);
