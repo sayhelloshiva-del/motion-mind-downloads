@@ -19,7 +19,6 @@
   const NS = 'http://www.w3.org/2000/svg', mix = (a, b, t) => a + (b - a) * t, clamp = (v) => Math.max(0, Math.min(1, v));
   const EASE = { out: (t) => 1 - (1 - t) ** 4, back: (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2, io: (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2), lin: (t) => t };
   const txt = (s, size, fill, w = 700, x = 0, a = 'middle') => `<text x="${x}" text-anchor="${a}" dominant-baseline="central" font-size="${size}" font-weight="${w}" fill="${fill}">${s}</text>`;
-  const phones = '<g><path d="M-92 26C-104-92-52-138 0-138S104-92 92 26" fill="none" stroke="#1b1140" stroke-width="22" stroke-linecap="round"/><path d="M-92 26C-104-92-52-138 0-138" fill="none" stroke="#4a37a8" stroke-width="7" stroke-linecap="round"/><path d="M-52-121Q0-150 52-121" fill="none" stroke="#ffc526" stroke-width="20" stroke-linecap="round"/><g id="cupL"><rect x="-128" y="-8" width="62" height="120" rx="31" fill="#1b1140"/><rect x="-86" y="2" width="30" height="100" rx="15" fill="#ffc526"/><rect x="-119" y="10" width="9" height="64" rx="4.500" fill="#5d49c9"/></g><g><rect x="66" y="-8" width="62" height="120" rx="31" fill="#1b1140"/><rect x="56" y="2" width="30" height="100" rx="15" fill="#e6a800"/><rect x="108" y="10" width="9" height="64" rx="4.500" fill="#372781"/></g></g>';
   const icon = { belt: '<path d="M-26-30 22 30M-26 30 22-30" stroke="#fff" stroke-width="12" stroke-linecap="round"/><rect x="-15" y="-13" width="28" height="26" rx="6" fill="#ffc526"/>', eye: '<path d="M-38 0Q0-42 38 0 0 42-38 0z" fill="#fff"/><circle r="14" fill="#17104a"/>', fork: '<path d="M-18-36V18H34" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M-36 34H36" stroke="#ffc526" stroke-width="8" stroke-linecap="round"/>' };
 
   // ------------------------------------------------------------------ the scooter picture, already in parts (also used by the picture card)
@@ -37,16 +36,6 @@
 
   // a layer: n name, c label colour, i in, o out (fraction of the video), h/v place in 16:9 and 9:16 [x, y, scale], in/out how it arrives and leaves, art
   const DEMOS = [
-    { tab: 'Make a headphones promo', comp: 'Headphones promo', len: 10, bg: ['#ffc526', '#ffb000'], ask: 'Make a 10-second promo for our new headphones.', then: 'Make it faster, and give me a 9:16 version for Reels.',
-      layers: [
-        { n: 'Button', c: '#e2674a', i: 0.42, h: [250, 440, 1], v: [270, 850, 1.25], in: 'pop', art: () => '<rect x="-105" y="-31" width="210" height="62" rx="31" fill="#1b1140"/>' + txt('Order now', 27, '#fff', 600) },
-        { n: 'Price', c: '#2f9e8f', i: 0.32, h: [250, 356, 1], v: [270, 748, 1.35], in: 'up', art: (p) => txt('₹' + Math.round(mix(0, 2999, EASE.out(clamp(p * 1.4)))).toLocaleString('en-IN'), 54, '#1b1140', 700) },
-        { n: 'Headline', c: '#6c4df2', i: 0.17, h: [250, 210, 1], v: [270, 138, 1.02], in: 'left', art: () => '<g transform="translate(0 -36)">' + txt('Hear the', 78, '#1b1140', 700) + '</g><g transform="translate(0 46)">' + txt('whole song', 78, '#1b1140', 700) + '</g>' },
-        { n: 'Headphones', c: '#0d99ff', i: 0.05, h: [690, 286, 1.45], v: [270, 468, 1.42], in: 'spin', art: () => phones, live: (t) => `rotate(${Math.sin(t * 2.6) * 5}) translate(0 ${Math.sin(t * 2.1) * 7})` },
-        { n: 'Sound rings', c: '#c98f55', i: 0.12, h: [690, 286, 1], v: [270, 468, 1], in: 'grow', art: (p, t) => [0, 1, 2].map((k) => { const q = ((t * 0.55 + k / 3) % 1); return `<circle r="${120 + q * 190}" fill="none" stroke="#fff" stroke-width="${10 * (1 - q)}" opacity="${(1 - q) * 0.9}"/>`; }).join('') },
-        { n: 'Circle', c: '#9b8cff', i: 0.02, h: [690, 286, 1], v: [270, 468, 1], in: 'pop', art: () => '<circle r="205" fill="#fff" opacity=".92"/>' }],
-      one: [['Created comp "Headphones promo"', 0], ['Made 6 edits', 6], ['Animated 6 layers', 7], ['Rendered a contact sheet', 8], ['Checked the motion', 8]], done: 'Done. The headphones land first, then the headline, price and button. Every layer is editable.',
-      two: [['Smoothed the easing', 'fast'], ['Made a 9:16 version', 'tall'], ['Rendered a contact sheet', '']], done2: 'It now runs 6 seconds, and the 9:16 version has its own layout.' , speed: 0.6 },
     { tab: 'Animate my sales numbers', comp: 'Yearly sales', len: 7, bg: ['#ffffff', '#efeaff'], file: 'sales.csv', ask: 'Turn these sales numbers into an animated chart.', then: 'Use our brand colours and highlight December.',
       layers: [
         { n: 'Callout', c: '#e2674a', i: 0.62, h: [806, 86, 1], in: 'pop', only: 1, art: () => '<path d="M-92-32h184a16 16 0 0 1 16 16v32a16 16 0 0 1-16 16H14L0 52-14 32H-92a16 16 0 0 1-16-16v-32a16 16 0 0 1 16-16z" fill="#17104a"/>' + txt('Best month', 28, '#ffc526', 600) },
