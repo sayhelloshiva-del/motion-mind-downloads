@@ -37,7 +37,7 @@
 
   // a layer: n name, c label colour, i in, o out (fraction of the video), h/v place in 16:9 and 9:16 [x, y, scale], in/out how it arrives and leaves, art
   const DEMOS = [
-    { tab: 'Product promo', comp: 'Headphones promo', len: 10, bg: ['#ffc526', '#ffb000'], ask: 'Make a 10-second promo for our new headphones.', then: 'Make it faster, and give me a 9:16 version for Reels.',
+    { tab: 'Make a headphones promo', comp: 'Headphones promo', len: 10, bg: ['#ffc526', '#ffb000'], ask: 'Make a 10-second promo for our new headphones.', then: 'Make it faster, and give me a 9:16 version for Reels.',
       layers: [
         { n: 'Button', c: '#e2674a', i: 0.42, h: [250, 440, 1], v: [270, 850, 1.25], in: 'pop', art: () => '<rect x="-105" y="-31" width="210" height="62" rx="31" fill="#1b1140"/>' + txt('Order now', 27, '#fff', 600) },
         { n: 'Price', c: '#2f9e8f', i: 0.32, h: [250, 356, 1], v: [270, 748, 1.35], in: 'up', art: (p) => txt('₹' + Math.round(mix(0, 2999, EASE.out(clamp(p * 1.4)))).toLocaleString('en-IN'), 54, '#1b1140', 700) },
@@ -47,14 +47,14 @@
         { n: 'Circle', c: '#9b8cff', i: 0.02, h: [690, 286, 1], v: [270, 468, 1], in: 'pop', art: () => '<circle r="205" fill="#fff" opacity=".92"/>' }],
       one: [['Created comp "Headphones promo"', 0], ['Made 6 edits', 6], ['Animated 6 layers', 7], ['Rendered a contact sheet', 8], ['Checked the motion', 8]], done: 'Done. The headphones land first, then the headline, price and button. Every layer is editable.',
       two: [['Smoothed the easing', 'fast'], ['Made a 9:16 version', 'tall'], ['Rendered a contact sheet', '']], done2: 'It now runs 6 seconds, and the 9:16 version has its own layout.' , speed: 0.6 },
-    { tab: 'Data story', comp: 'Yearly sales', len: 7, bg: ['#ffffff', '#efeaff'], file: 'sales.csv', ask: 'Turn these sales numbers into an animated chart.', then: 'Use our brand colours and highlight December.',
+    { tab: 'Animate my sales numbers', comp: 'Yearly sales', len: 7, bg: ['#ffffff', '#efeaff'], file: 'sales.csv', ask: 'Turn these sales numbers into an animated chart.', then: 'Use our brand colours and highlight December.',
       layers: [
         { n: 'Callout', c: '#e2674a', i: 0.62, h: [806, 86, 1], in: 'pop', only: 1, art: () => '<path d="M-92-32h184a16 16 0 0 1 16 16v32a16 16 0 0 1-16 16H14L0 52-14 32H-92a16 16 0 0 1-16-16v-32a16 16 0 0 1 16-16z" fill="#17104a"/>' + txt('Best month', 28, '#ffc526', 600) },
         { n: 'Title', c: '#6c4df2', i: 0.05, h: [74, 74, 1], in: 'left', art: () => txt('Sales in 2026', 48, '#17104a', 700, 0, 'start') },
         { n: 'Total', c: '#2f9e8f', i: 0.2, h: [74, 132, 1], in: 'up', art: (p) => txt('₹' + (EASE.out(clamp(p * 1.2)) * 8.68).toFixed(2) + ' lakh in total', 30, '#5a5475', 500, 0, 'start') },
         ...[['Q4', 3], ['Q3', 2], ['Q2', 1], ['Q1', 0]].map(([n, q]) => ({ n: n + ' bars', c: '#0d99ff', i: 0.16 + q * 0.1, h: [0, 0, 1], in: 'none', art: (p, t, st) => [0, 1, 2].map((k) => { const m = q * 3 + k, v = [38, 46, 41, 58, 63, 55, 72, 69, 84, 90, 104, 148][m], g = EASE.back(clamp(p * 1.5 - k * 0.16)), H = Math.max(0, v * 1.75 * g), x = 74 + m * 68.5, hot = m === 11 ? st.mark : 0; return `<rect x="${x}" y="${458 - H}" width="48" height="${H}" rx="9" fill="${st.mark > 0.5 ? (hot ? '#ffc526' : '#5b46e8') : '#a9b1c9'}"/><g transform="translate(${x + 24} 486)" opacity="${clamp(p * 3)}">${txt('JFMAMJJASOND'[m], 22, '#5a5475', 500)}</g>`; }).join('') }))],
       one: [['Read sales.csv', 0], ['Created comp "Yearly sales"', 0], ['Made 6 edits', 7], ['Rendered a contact sheet', 8]], done: 'Done. 12 months, with the total counting up. The bars are shape layers.', two: [['Applied the brand kit', 'mark'], ['Added text layer "Best month"', 'add'], ['Rendered a frame', '']], done2: 'December stands out now: it is the only yellow bar.' },
-    { tab: 'Training video', comp: 'Forklift safety', len: 9, bg: ['#2a1a78', '#1a0f52'], file: 'forklift-safety.docx', ask: 'Turn this safety script into a short training video.', then: 'Make a Telugu version too.',
+    { tab: 'Turn a script into training', comp: 'Forklift safety', len: 9, bg: ['#2a1a78', '#1a0f52'], file: 'forklift-safety.docx', ask: 'Turn this safety script into a short training video.', then: 'Make a Telugu version too.',
       layers: [
         { n: 'Low forks', c: '#e2674a', i: 0.66, h: [480, 398, 1], in: 'left', art: (p, t, st) => row(icon.fork, ['Keep the forks low', 'ఫోర్క్‌లను కిందకు ఉంచండి'][+st.te]) },
         { n: 'Look behind', c: '#2f9e8f', i: 0.46, h: [480, 290, 1], in: 'left', art: (p, t, st) => row(icon.eye, ['Look behind you', 'వెనక్కి చూడండి'][+st.te]) },
@@ -62,7 +62,7 @@
         { n: 'Title', c: '#6c4df2', i: 0.05, h: [480, 74, 1], in: 'up', art: (p, t, st) => txt(['Before you drive a forklift', 'ఫోర్క్‌లిఫ్ట్ నడిపే ముందు'][+st.te], 48, '#fff', 700) },
         { n: 'Stripes', c: '#c98f55', i: 0, h: [480, 510, 1], in: 'none', art: (p, t) => '<rect x="-480" y="-30" width="960" height="60" fill="#ffc526"/>' + Array.from({ length: 16 }, (_, k) => { const x = -560 + k * 74 + ((t * 26) % 74); return `<path d="M${x} 30l34-60h34l-34 60z" fill="#17104a"/>`; }).join('') }],
       one: [['Read forklift-safety.docx', 0], ['Created comp "Forklift safety"', 0], ['Made 5 edits', 5], ['Animated text on 4 layers', 6], ['Rendered a contact sheet', 7]], done: 'Done. One title and three rules, timed so each can be read.', two: [['Made a Telugu copy of the comp', 'te'], ['Rendered a contact sheet', '']], done2: 'The Telugu version is a separate comp, so the English one is untouched.' },
-    { tab: 'Picture to motion', comp: 'Scooter ride', len: 6, bg: ['#cfe6ff', '#e6dcff'], file: 'scooter.png', ask: 'Make this scooter ride through the city.', then: 'Let the rider wave, and move the scarf in the wind.',
+    { tab: 'Make this scooter ride', comp: 'Scooter ride', len: 6, bg: ['#cfe6ff', '#e6dcff'], file: 'scooter.png', ask: 'Make this scooter ride through the city.', then: 'Let the rider wave, and move the scarf in the wind.',
       layers: [
         { n: 'Rider', c: '#6c4df2', i: 0, h: [500, 330, 1], in: 'none', art: ride(riderNow) },
         { n: 'Scarf', c: '#2f9e8f', i: 0, h: [500, 330, 1], in: 'none', art: ride((t, st) => SCOOT.scarf(t, st.mark)) },
